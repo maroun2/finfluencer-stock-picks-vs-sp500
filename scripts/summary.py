@@ -9,7 +9,6 @@ The first version of data/calls.csv is read from git history, so this needs a fu
 import csv
 import io
 import statistics
-import subprocess
 import sys
 from collections import Counter
 from datetime import date
@@ -17,7 +16,11 @@ from pathlib import Path
 from string import Template
 
 ROOT = Path(__file__).resolve().parent.parent
-FIRST = "b749776"            # the first published version
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(ROOT / "scripts"))
+import spy  # noqa: E402  (scripts/spy.py)
+
+FIRST = spy.FIRST            # the first published version
 FIRST_DAY = "2026-11-09"     # its "data as of" date
 REASON_DAY = "2026-12-24"    # when the reasons of the first removed list were recorded
 REMOVED = ROOT / "data" / f"removed-since-{FIRST_DAY}.csv"
@@ -39,14 +42,6 @@ def rows(text):
 
 def read(path):
     return rows((ROOT / path).read_text(encoding="utf-8"))
-
-
-def first_version():
-    p = subprocess.run(["git", "-C", str(ROOT), "show", f"{FIRST}:data/calls.csv"],
-                       capture_output=True, encoding="utf-8")
-    if p.returncode:
-        sys.exit(f"cannot read the first version from git history (commit {FIRST}): use a full clone\n{p.stderr}")
-    return rows(p.stdout)
 
 
 def key(r):
@@ -110,16 +105,22 @@ def as_csv(table):
     return f.getvalue()
 
 
-def channel_table(chs):
-    out = ["| Channel | Priced calls | Beat SPY | Average vs SPY | Median vs SPY |", "|---|--:|--:|--:|--:|"]
+RECORD = {"full": "complete", "partial": "**incomplete**", "unknown": "unknown", "": "unknown"}
+
+
+def channel_table(chs, per, record):
+    out = ["| Channel | Priced calls | Open calls | Beat SPY | Average vs SPY | Median vs SPY | Record |",
+           "|---|--:|--:|--:|--:|--:|---|"]
     for c in chs:
-        out.append(f"| [{c['name']}]({c['page_url']}) | {num(int(c['priced_calls']))} | {c['beat_spy_pct']}% | "
-                   f"{signed(float(c['avg_vs_spy_pct']))}% | {signed(float(c['median_vs_spy_pct']))}% |")
+        still = sum(r["status"] == "open" for r in per[c["name"]])
+        out.append(f"| [{c['name']}]({c['page_url']}) | {num(int(c['priced_calls']))} | {num(still)} | "
+                   f"{c['beat_spy_pct']}% | {signed(float(c['avg_vs_spy_pct']))}% | "
+                   f"{signed(float(c['median_vs_spy_pct']))}% | {RECORD[record[c['name']]]} |")
     return "\n".join(out)
 
 
 def build():
-    old, new = first_version(), read("data/calls.csv")
+    old, new = spy.first_version(ROOT), read("data/calls.csv")
     channels, left = read("data/channels.csv"), read("data/left-out.csv")
     removed = removed_list(old, new)
 
@@ -148,32 +149,39 @@ def build():
     eligible_old = [k for k, v in per_old.items() if len(v) >= MIN_CALLS]
     worse = sum(stats(per[c["name"]])["beat"] < 50 for c in eligible)
     med_up = sum(stats(per[c["name"]])["med"] > 0 for c in eligible)
-    spy = sum(r["ticker"] == "SPY" for r in new)
+    spy_calls = sum(r["ticker"] == "SPY" for r in new)
     worse_no_spy = sum(stats([r for r in per[c["name"]] if r["ticker"] != "SPY"])["beat"] < 50 for c in eligible)
     best = sorted(eligible, key=lambda c: -float(c["avg_vs_spy_pct"]))[:5]
     worst = sorted(eligible, key=lambda c: float(c["avg_vs_spy_pct"]))[:5]
-    skew = [c["name"] for c in best if float(c["median_vs_spy_pct"]) < 0]
-
     old_keys, new_keys = {key(r) for r in old}, {key(r): r for r in new}
     added = [r for r in new if key(r) not in old_keys]
     added_before = sum(r["date"] <= FIRST_DAY for r in added)
-    closed_changed = [(r, new_keys[key(r)]) for r in old
-                      if r["status"] == "closed_12m" and key(r) in new_keys
-                      and abs(float(r["return"]) - float(new_keys[key(r)]["return"])) > 0.0005]
-    lower = sum(float(b["return"]) < float(a["return"]) for a, b in closed_changed)
+    lower, higher = spy.closed_changes(old, new)
 
-    # The dividend text holds only while prices are adjusted: SPY's price alone rose under 22% here.
-    if any(float(r["spy_return"]) < 0.22 for r in new
-           if (r["entry_date"], r["exit_or_asof_date"]) == ("2012-08-07", "2013-08-07")):
-        sys.exit("returns no longer include dividends: fix the text in readme.tmpl")
+    # Which dividend text is true is measured, not chosen: see scripts/spy.py.
+    ref, log = read("data/spy-reference.csv"), read("data/spy-gap-log.csv")
+    gap = spy.measure(new, ref)
+    if gap["other"] > 0.005 * gap["rows"]:
+        sys.exit(f"{gap['other']} SPY returns match neither reading: find out why before writing README.md")
+    state = spy.state(gap)
+    gaps = [r for r in log if r["state"] == "gap"]
+    if not gaps:
+        sys.exit("data/spy-gap-log.csv has no measurement with a gap to compare with")
+    before = max(gaps, key=lambda r: int(r["short"]))  # the widest gap measured
 
     no_spy = (f"Without them the count stays {worse_no_spy} channels." if worse_no_spy == worse else
               f"Without them, {worse_no_spy} channels, not {worse}, had fewer than half of their calls beat SPY.")
-    closed_text = ""
-    if closed_changed:
-        n_changed = len(closed_changed)
-        closed_text = (f"- {n_changed} calls that had already closed show another stock return "
-                       f"({'all' if lower == n_changed else lower} of them lower), see Dividends above.")
+    changed = lower + higher
+    if not changed:
+        closed_text = "- Calls that had already closed show the same stock return as in the first version."
+    else:
+        way = ("all of them lower" if not higher else "all of them higher" if not lower
+               else f"{num(lower)} lower, {num(higher)} higher")
+        why_changed = {("gap", True): ": they lost part of their dividends.",
+                       ("price-only", True): ": dividends are no longer counted."}.get(
+            (state, not higher), ". We have not checked why.")
+        closed_text = (f"- {num(changed)} calls that had already closed show another stock return than in the first "
+                       f"version ({way}){why_changed}")
     why = Counter(r["reason"] for r in removed)
     coin_keys = {(r["video_url"], r["ticker"]) for r in removed if r["reason"] == "coin"}
     coins = stats([r for r in old if key(r) in coin_keys])
@@ -187,6 +195,27 @@ def build():
     total_left = sum(int(c["left_out"]) for c in left)
     as_of = max(r["exit_or_asof_date"] for r in new)
     top = max(per, key=lambda k: len(per[k]))
+    record = {c["name"]: c["coverage"] for c in left}
+    first_gap = spy.measure(old, ref)
+    dividend_values = dict(
+        n=num(now["n"]), gap_day=day(log[-1]["checked_on"]),
+        gap_min=gap["min"], gap_max=gap["max"], gap_short=num(gap["short"]),
+        gap_when="later that day" if log[-1]["checked_on"] == before["checked_on"] else f"on {day(log[-1]['checked_on'])}",
+        gap_matched=(f"all {num(now['n'])} rows" if not gap["other"] else
+                     f"{num(now['n'] - gap['other'])} of {num(now['n'])} rows, the rest matching neither reading"),
+        gap_open=num(gap["open_short"]), stock_text=" Some stock returns are short too." if lower else "",
+        before_day=day(before["checked_on"]), before_as_of=day(before["data_as_of"]),
+        before_min=before["min_points"], before_max=before["max_points"], before_short=num(int(before["short"])),
+        before_rows=num(int(before["rows"])), before_open=num(int(before["open_short"])),
+        before_lower=num(int(before["closed_lower"])), before_beat=before["beat_pct"],
+        before_avg=signed(float(before["avg_points"]), 2), before_median=signed(float(before["median_points"]), 2),
+        beat_now=f"{now['beat']:.1f}", avg_now=signed(now["avg"], 2), median_now=signed(now["med"], 2),
+        first_short=num(first_gap["short"]),
+    )
+    dividends = Template((ROOT / "scripts" / f"dividends-{state}.tmpl").read_text(encoding="utf-8").strip())
+    caveat = {"gap": "Some dividends are missing, see Corrections.",
+              "repaired": "Dividends are included (checked for SPY on every row, not for each stock).",
+              "price-only": "Dividends are not counted either."}[state]
     compare = "\n".join([
         f"| | First version, {day(FIRST_DAY)} (wrong) | Now, {day(as_of)} |", "|---|--:|--:|",
         f"| Calls | {num(then['n'])} | {num(now['n'])} |",
@@ -204,10 +233,9 @@ def build():
         n=num(now["n"]), channels=len(per), tracked=len(left),
         first_call=day(min(r["date"] for r in new)), last_call=day(max(r["date"] for r in new)),
         beat=f"{now['beat']:.0f}", median=signed(now["med"]), average=signed(now["avg"]),
-        eligible=len(eligible), worse=worse, med_up=med_up, spy=num(spy), no_spy=no_spy,
-        min_calls=MIN_CALLS, best=channel_table(best), worst=channel_table(worst),
-        skew=(f"{' and '.join(skew)} {'has' if len(skew) == 1 else 'have'} a high average and a negative median: "
-              "a few big winners carry the average, the typical call trailed SPY. " if skew else ""),
+        eligible=len(eligible), worse=worse, med_up=med_up, spy=num(spy_calls), no_spy=no_spy,
+        min_calls=MIN_CALLS, best=channel_table(best, per, record), worst=channel_table(worst, per, record),
+        dividends=dividends.substitute(dividend_values), dividend_caveat=caveat,
         compare=compare, removed=num(len(removed)), removed_file=REMOVED.name, reason_table=reason_table,
         top_tickers=", ".join(f"{t} {n}" for t, n in tickers),
         total_left=num(total_left), left_channels=sum(int(c["left_out"]) > 0 for c in left),

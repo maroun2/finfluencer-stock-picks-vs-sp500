@@ -3,7 +3,7 @@
 
 Buy calls that Alphacord's software extracted from YouTube investing channels, each compared with holding SPY over the same dates.
 
-Data as of **$as_of**, downloaded $downloaded. The first version of this data set ($first_day) had wrong numbers, see [Corrections](#corrections). Not financial advice.
+Data as of **$as_of**, downloaded $downloaded. The first version of this data set ($first_day) had wrong numbers, see [Corrections](#corrections).
 
 ## Findings
 
@@ -20,21 +20,21 @@ $best
 
 $worst
 
-${skew}All channels are in [`data/channels.csv`](data/channels.csv). Live figures: [the report](https://alphacord.io/research/finfluencers-vs-sp500/).
+A high average can come from a few big winners; compare the median. *Open* calls are younger than 12 months. *Incomplete*: not every upload of the last 12 months is stored. All channels are in [`data/channels.csv`](data/channels.csv).
 
 ## Corrections
 
-**What was wrong.** Prices were looked up by ticker letters only. So some calls were scored with the shares of a different company: videos about the coin VeChain (VET) got the price of Vermilion Energy. This changed averages and hit rates of channels, up and down. It was our error, not the creators'. Since 24 December 2026 a call is scored only when the price fits the company, fund or index named in the video ([corrections log](https://alphacord.io/corrections/)).
+**What was wrong.** Prices were looked up by ticker letters only. So some calls were scored with the shares of a different company: videos about the coin VeChain (VET) got the price of Vermilion Energy. This changed averages and hit rates of channels, up and down. Our error, not the creators'. Since 24 December 2026 a call is scored only when the price fits the company, fund or index named in the video ([corrections log](https://alphacord.io/corrections/)).
 
 **$removed calls of the first version are no longer scored.** Each is in [`data/$removed_file`](data/$removed_file). Most frequent tickers: $top_tickers. The reason per call comes from Alphacord's own check of 24 December 2026; the site shows only counts per channel.
 
 $reason_table
 
-Not every removed call had a wrong price; some we only could not confirm. Across all current records $total_left calls in $left_channels channels are left out ([`data/left-out.csv`](data/left-out.csv)); that includes calls that were never in this repo.
+Not every removed call had a wrong price; some we only could not confirm. Across all current records $total_left calls in $left_channels channels are left out ([`data/left-out.csv`](data/left-out.csv)); including calls never in this repo.
 
-**Coins: leaving them out raises the averages.** Some coin calls had the price of a company with the same letters. Most were Bitcoin and Ethereum calls priced with a fund holding the coin, so their results were roughly right. We left them out because we do not score coins. The $coins removed coin calls averaged $coins_avg points against SPY in the first version. All its calls averaged $then_avg; without the coin calls, $no_coins_avg.
+**Coins: leaving them out raises the averages.** Some coin calls had the price of a company with the same letters. Most of the removed coin calls are Bitcoin and Ethereum calls that were priced with a fund holding the coin, so their results were roughly right. We left them out because we do not score coins. The $coins removed coin calls averaged $coins_avg points against SPY in the first version. All calls of the first version averaged $then_avg; without the coin calls, $no_coins_avg.
 
-**Dividends: the old text was wrong.** It said returns are price returns without dividends. Prices are adjusted for splits and dividends, so most returns, of stock and SPY, include dividends, in both versions. Some miss part of them and are somewhat low: in a sample of rows since 2025 checked on 24 December 2026, the odd ones fell between the price-only and the adjusted return. (The [methodology page](https://alphacord.io/legal/methodology/) still said "not modelled" that day.)
+$dividends
 
 **What else changed**, so the two versions are not a before and after of the repair alone:
 
@@ -53,25 +53,27 @@ The first version is in the git history: `git show $first_commit:data/calls.csv`
 | [`data/calls.csv`](data/calls.csv) | One row per priced call, the report's [CSV download](https://alphacord.io/research/finfluencers-vs-sp500/calls.csv). |
 | [`data/channels.csv`](data/channels.csv) | One row per channel with a priced call, from [the public API](https://alphacord.io/api/public/channels). |
 | [`data/$removed_file`](data/$removed_file) | Calls of the first version that are gone, with the reason. `old_` values are the old, unreliable results. `unknown` = no reason recorded. |
+| [`data/spy-reference.csv`](data/spy-reference.csv), [`data/spy-gap-log.csv`](data/spy-gap-log.csv) | SPY with and without dividends (Yahoo Finance) and each check's result. |
 | [`data/left-out.csv`](data/left-out.csv) | New. Per tracked channel: priced calls, calls left out by reason, coverage (`full`, `partial`, `unknown`). |
-| [`scripts/refresh.sh`](scripts/refresh.sh) | One command: downloads the live data, rebuilds the derived files and this README, checks them. Needs `curl`, `python3`, a full git clone. |
-| [`scripts/summary.py`](scripts/summary.py) | Writes this README. `--check` fails when it and the data differ. |
+| [`scripts/refresh.sh`](scripts/refresh.sh) | One command: downloads, rebuilds and checks. Needs `curl`, `python3`, a full git clone. Dividend check: [`spy.py`](scripts/spy.py). |
+| [`scripts/summary.py`](scripts/summary.py) | Writes this README; `--check` compares it with the data. |
 
 The columns of `calls.csv` and `channels.csv` are the same as in the first version. One difference: under $min_calls calls, `beat_spy_pct`, `avg_vs_spy_pct` and `median_vs_spy_pct` are now **empty**, because Alphacord no longer publishes a record for so few calls.
 
-Columns of `calls.csv`: `date` is the day the video was published, `status` is `closed_12m` ($closed rows) or `open` ($open), `return` and `spy_return` are fractions over the same dates (0.1633 = +16.33%), `excess` is their difference, `direction` is always `long`. The other names say what they hold. `calls.csv` is rounded to four decimals, so a percentage recomputed from it can differ from the report by a point. Totals here come from `calls.csv`, channel tables from `channels.csv`.
+Columns of `calls.csv`: `date` is the day the video was published, `status` is `closed_12m` ($closed rows) or `open` ($open), `return` and `spy_return` are fractions over the same dates (0.1633 = +16.33%), `excess` is their difference, `direction` is always `long`. `calls.csv` is rounded to four decimals, so a percentage recomputed from it can differ from the report by a point. Totals here come from `calls.csv`, channel tables from `channels.csv`.
 
 ## Method
 
 A language model reads each new video's transcript and labels stocks as explicit calls or passing mentions. Each explicit buy or buy-below call counts once per video and ticker: entry at the first close after the day of publishing, exit 12 months later or at the latest close, result minus SPY's over the same dates, equal weights.
 
-A call is scored only when the price fits the company, fund or index named in the video. Left out: crypto coins; reused, renamed or delisted tickers unless checked; names that do not fit (letters alone count unless they are also a coin's or usually mean something else); no price within 7 days; prices that stop early or jump like a data error (including a 20x move); results above +200% or below −80% not yet checked. Confirmed reader reports are in the [corrections log](https://alphacord.io/corrections/). Full text: [methodology](https://alphacord.io/legal/methodology/).
+What is left out and why: see Corrections and the [methodology](https://alphacord.io/legal/methodology/). A call with no price within 7 days of the video, or with a 20x move that points to bad data, is left out too. Confirmed reader reports change the numbers too.
 
 ## Caveats
 
-- **About half the calls are missing.** On a 50-video test set the extractor had recall 0.53 and precision 1.00 (35 of 66 explicit calls found, labels made by an AI model).
+- **About half the calls are missing.** On a 50-video test set the extractor had recall 0.53 and precision 1.00 (35 of 66 explicit calls found). Precision means these were real calls, not that the ticker was right. The AI that labelled them saw the extracted calls; two creators made 47 of the 66.
+- **The 12-month hold is our rule, not the creator's.** A creator may have meant a short trade or an option, or may have sold earlier.
 - **The price check is not proof.** It can pass a wrong company or leave out a right one.
-- **No fees, taxes or spreads.** Dividends are mostly, not always, included.
+- **No fees, taxes or spreads.** $dividend_caveat
 - **Open calls will move:** $open of $n ($open_pct%).
 - **One channel dominates:** $top_name made $top_n calls ($top_pct%).
 - **Survivorship bias:** faded channels and deleted videos are missing. For $partial of $channels channels, some uploads of the last 12 months are missing too.
@@ -90,4 +92,4 @@ A call is scored only when the price fits the company, fund or index named in th
 }
 ```
 
-The data in `data/` is licensed under [CC BY 4.0](LICENSE): use it for any purpose with credit and a link to https://alphacord.io/, and say if you changed it. Video URLs point to content of the respective channels; channel names and tickers belong to their owners. No listed channel is affiliated with or endorses this data set. Not financial advice.
+The data in `data/` is licensed under [CC BY 4.0](LICENSE): use it for any purpose with credit and a link to https://alphacord.io/, and say if you changed it. Video URLs point to content of the respective channels; channel names and tickers belong to their owners. No channel endorses this data set. Not financial advice.

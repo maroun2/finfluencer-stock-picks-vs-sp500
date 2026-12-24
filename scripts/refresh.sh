@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # One command: download the live data, rebuild the derived files and README.md, check them.
 # Needs curl, python3 and a full git clone (the first version of calls.csv is read from history).
+# Read the "Dividends" or "Second repair" paragraph of README.md before you publish.
 # Run from anywhere: scripts/refresh.sh
 set -euo pipefail
 
@@ -18,7 +19,11 @@ for try in 1 2 3; do
   sleep 60
 done
 
-cp "$TMP/calls.csv" "$TMP/channels.csv" "$TMP/left-out.csv" "$ROOT/data/"
+# Measure how many SPY returns miss dividends. If this fails, nothing is changed.
+if [ -f "$ROOT/data/spy-gap-log.csv" ]; then cp "$ROOT/data/spy-gap-log.csv" "$TMP/"; fi
+python3 -I "$ROOT/scripts/spy.py" "$TMP"
+
+cp "$TMP/calls.csv" "$TMP/channels.csv" "$TMP/left-out.csv" "$TMP/spy-reference.csv" "$TMP/spy-gap-log.csv" "$ROOT/data/"
 date -u +%F > "$ROOT/data/downloaded.txt"
 
 python3 -I "$ROOT/scripts/summary.py"
