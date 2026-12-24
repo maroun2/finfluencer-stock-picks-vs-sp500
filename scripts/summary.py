@@ -173,7 +173,7 @@ def build():
     if closed_changed:
         n_changed = len(closed_changed)
         closed_text = (f"- {n_changed} calls that had already closed show another stock return "
-                       f"({'all' if lower == n_changed else lower} of them lower). We have not found out why.")
+                       f"({'all' if lower == n_changed else lower} of them lower), see Dividends above.")
     why = Counter(r["reason"] for r in removed)
     coin_keys = {(r["video_url"], r["ticker"]) for r in removed if r["reason"] == "coin"}
     coins = stats([r for r in old if key(r) in coin_keys])
