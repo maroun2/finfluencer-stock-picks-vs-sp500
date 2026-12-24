@@ -1,0 +1,93 @@
+How we track channels
+Last updated 10 November 2026
+Alphacord turns what investing YouTubers say into a list of stock calls, then checks how those calls would have done against simply buying the S&P 500 at the same time. This page explains the method and, as important, what it cannot tell you.
+From video to calls
+Detect.
+We check each tracked channel for new uploads.
+Transcribe.
+We fetch the video's transcript; if none is available we may transcribe the audio. Transcripts contain errors, especially for ticker names. We keep the transcript in our database; we do not publish it, only short quotes.
+Extract.
+A language model reads the transcript and lists each stock discussed, with a direction (for example buy, sell, bullish, bearish, hold, watch), the speaker's conviction, and a supporting quote.
+Classify.
+Each item is labelled an
+explicit call
+(the speaker says they are buying, selling or recommending it) or a
+mention
+(the ticker comes up in passing, in news, or as an example). Alerts show explicit calls by default; you can include mentions in Preferences.
+Track record
+The number next to each channel is its average
+excess return per call against the S&P 500
+, in percentage points. The same number appears on the dashboard, the public channel pages and every alert email:
+Each explicit long call (buy or buy-below) counts once per video and ticker. Mentions and bearish calls are not counted.
+Entry is the first closing price after the day the video was published. Exit is the first close 12 months later or, for calls younger than 12 months, the latest close.
+The call's excess return is the stock's return minus SPY's return over the same dates. The channel's number is the plain average over all priced calls, each call weighted equally. The hit rate is the share of calls that beat SPY.
+n
+is the number of priced calls. Fewer than 20 is flagged "few calls": the result could easily be luck. Calls on tickers we have no prices for are left out.
+When a price counts
+A price table knows only ticker letters, and letters are shared and reused. So a call is scored only when the price fits the company, fund or index named in the video. Former names and names our software misheard are matched too. The same rule decides for every page, email, download, ranking and channel report. These calls are left out:
+Crypto coins.
+We score shares and funds, not coins. Bitcoin and Ethereum calls used to get the price of a fund that holds the coin, so their results were roughly right. On 24 December 2026 most of them were behind the S&P 500, so leaving them out raised the averages.
+Tickers that were reused, renamed or delisted,
+unless we have checked who used the ticker on that date.
+Names that do not fit.
+The name in the video does not match the ticker, or we could not tell. When a video gives only the letters, they count unless they are also a coin’s or other videos use them for something else.
+Prices that stop early or contain a jump
+that looks like a data error.
+Results above +200% or below −80%
+that we have not checked yet. Real ones come back after the check.
+Every channel page says how many of its calls were left out and why. Leaving a call out can make a channel look better or worse. We added this rule on 24 December 2026, after we found
+wrong prices in the records
+.
+Prices come from public market data. Dividends, fees, taxes, slippage and spreads are not modelled.
+Measured signal quality
+We do not catch every call. On a frozen test set of 50 videos sampled at random from the last 30 days across the tracked channels (measured 10 November 2026):
+Recall 0.53.
+Of 66 explicit calls in those videos, the extractor flagged 35 as explicit calls. The rest were missed or stored as a mention (for example "bullish" or "watch").
+Precision 1.00.
+All 35 calls it flagged as explicit were real explicit calls, in the right direction.
+Main causes of misses:
+long videos are cut at about 30,000 characters before extraction (12 misses); stated buy lists, executed trades and conditional entry plans tagged as bullish or watch instead of buy (16 misses).
+Limits of this measurement:
+the labels were made by an AI model that saw the extracted calls, not by a blinded human. A human spot check of 20 of the videos is pending; we will update these numbers when it is done. Fifty videos is a small sample: two creators account for 47 of the 66 calls.
+So an alert or a track record built from explicit calls is reliable when it shows a call, but it shows about half of the calls a creator makes. Turn on "include mentions" in Preferences to see more of them, at the cost of many non-calls.
+Coverage
+A track record only covers the videos we stored. For channels we started tracking recently, or whose history we imported once, some months are missing. When we stored fewer than 95% of a channel's YouTube uploads (long videos and live streams; Shorts are not counted) in a month of the last 12, the channel page, the dashboard and the alert email label the record
+"Partial: covers <months>; incomplete <month> (n of m uploads); not stored <months>"
+. "Incomplete" means we stored some of that month's uploads: their calls are listed and counted, the rest are missing. "Not stored" means we stored none of that month's uploads, so no call from it is listed. A month whose videos we stored but mostly could not read (YouTube gave us no transcript for more than half of them) is listed separately as
+"stored but mostly not analyzed (no transcript) <months>"
+; calls from the few we did read are listed and counted. Calls from uploads we did not store or could not read are not in the numbers, including "Last 12 months". We fill missing months in small capped batches; old videos added this way are never announced as new. When most of a channel's videos from the last 60 days have no transcript, the channel list, the channel page and the dashboard also say: "Most recent videos have no transcript; few calls will be alerted."
+Known limits
+Survivorship bias.
+We track channels that exist and are popular today. Channels that lost money and stopped posting, and videos that were deleted or made private, are missing. That makes the tracked set look better than YouTube investing advice as a whole.
+Host versus guest.
+In interviews and panels, a guest's call can be attributed to the host. We record the speaker when the transcript allows, but attribution is imperfect. Use "Report a wrong signal" when you see this.
+Commentary counted as calls.
+Discussing a stock is not recommending it. The explicit/mention split reduces this, but the model makes mistakes in both directions.
+Mention counts are not conviction.
+A ticker mentioned many times is not a stronger call.
+Timing.
+The track record assumes you bought at the first close after the video. Many calls are made after a stock has already moved.
+Look-ahead and hindsight.
+Calls are taken from videos as published; edited or re-uploaded videos can shift dates.
+Small samples.
+Several channels have few priced calls; their number is noisy.
+Corrections
+When a reported signal is wrong, we fix it and publish the change in the
+public corrections log
+instead of silently rewriting history. The original analysis stays stored; the correction decides how the call counts from then on:
+Not a real call:
+the call leaves the channel's track record (alpha, hit rate and n), alerts, digests and consensus.
+Wrong direction:
+the call takes the corrected direction everywhere. A buy corrected to a sell leaves the track record, which only scores buy calls; a sell corrected to a buy joins it. If we only know the direction was wrong, the call is removed.
+Wrong ticker:
+the call moves to the right ticker and is scored on that stock, or is removed when the right ticker is unclear.
+A guest said it:
+the call leaves the channel's track record, which measures the channel's own calls. Alerts still show it, labelled as a guest's call.
+Track records update within 15 minutes of a correction. Alerts already delivered are not resent, but a daily digest that has not gone out yet leaves the corrected call out.
+This is research, not advice. See
+Not financial advice
+.
+Methodology
+Not financial advice
+Privacy policy
+Terms of service

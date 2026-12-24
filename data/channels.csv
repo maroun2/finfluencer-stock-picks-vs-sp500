@@ -1,31 +1,53 @@
 name,slug,priced_calls,beat_spy_pct,avg_vs_spy_pct,median_vs_spy_pct,few_calls,as_of,page_url
-Business With Brian,business-with-brian,159,47,21.0,-1.9,false,2026-11-09,https://alphacord.io/channels/business-with-brian/
-Jeremy Lefebvre - 1000xstocks,jeremy-lefebvre-1000xstocks,23,70,16.6,7.2,false,2026-11-09,https://alphacord.io/channels/jeremy-lefebvre-1000xstocks/
-Financial Education,financial-education,1720,49,15.3,-0.4,false,2026-11-09,https://alphacord.io/channels/financial-education/
-Tom Nash,tom-nash,186,48,15.0,0.0,false,2026-11-09,https://alphacord.io/channels/tom-nash/
-Felix & Friends,felix-friends-goat-academy,658,50,11.6,0.0,false,2026-11-09,https://alphacord.io/channels/felix-friends-goat-academy/
-Jeremy Lefebvre Makes Money,jeremy-lefebvre-makes-money,96,61,11.0,6.9,false,2026-11-09,https://alphacord.io/channels/jeremy-lefebvre-makes-money/
-Asymmetric Investing,asymmetric-investing,24,58,7.7,2.3,false,2026-11-09,https://alphacord.io/channels/asymmetric-investing/
-Sven Carlin PhD,sven-carlin-phd,28,54,5.9,1.3,false,2026-11-09,https://alphacord.io/channels/sven-carlin-phd/
-Dividend Talks,dividend-talks,3119,44,3.7,-4.4,false,2026-11-09,https://alphacord.io/channels/dividend-talks/
-Stealth Wealth Investing,stealth-wealth-investing,43,67,2.8,2.8,false,2026-11-09,https://alphacord.io/channels/stealth-wealth-investing/
-The Motley Fool,the-motley-fool,504,48,2.0,-0.8,false,2026-11-09,https://alphacord.io/channels/the-motley-fool/
-Joseph Carlson,joseph-carlson-show,354,48,0.9,-0.7,false,2026-11-09,https://alphacord.io/channels/joseph-carlson-show/
-Aria Radnia,aria-radnia,75,45,0.1,-1.6,false,2026-11-09,https://alphacord.io/channels/aria-radnia/
-"Morningstar, Inc.",morningstar-inc,1350,43,0.1,-3.3,false,2026-11-09,https://alphacord.io/channels/morningstar-inc/
-Investing Simplified - Professor G,investing-simplified-professor-g,597,50,-0.1,0.0,false,2026-11-09,https://alphacord.io/channels/investing-simplified-professor-g/
-Joseph Carlson After Hours,joseph-carlson-after-hours,125,50,-1.2,0.0,false,2026-11-09,https://alphacord.io/channels/joseph-carlson-after-hours/
-MarketBeat,marketbeat,827,37,-1.3,-8.6,false,2026-11-09,https://alphacord.io/channels/marketbeat/
-Andrei Jikh,andrei-jikh,2,50,-1.5,-1.5,true,2026-11-09,https://alphacord.io/channels/andrei-jikh/
-ZipTrader,ziptrader,435,32,-1.7,-19.3,false,2026-11-09,https://alphacord.io/channels/ziptrader/
-RobynHD,robynhd,203,40,-2.2,-3.4,false,2026-11-09,https://alphacord.io/channels/robynhd/
-Investor's Business Daily,investor-s-business-daily,1166,40,-3.1,-6.4,false,2026-11-09,https://alphacord.io/channels/investor-s-business-daily/
-Brian Stoffel,brian-stoffel,24,42,-4.1,-4.0,false,2026-11-09,https://alphacord.io/channels/brian-stoffel/
-Everything Money,everything-money,893,39,-5.2,-3.1,false,2026-11-09,https://alphacord.io/channels/everything-money/
-InvestAnswers,investanswers,19,37,-7.3,-10.4,true,2026-11-09,https://alphacord.io/channels/investanswers/
-Aswath Damodaran,aswath-damodaran,15,33,-7.5,-13.1,true,2026-11-09,https://alphacord.io/channels/aswath-damodaran/
-Meet Kevin,meet-kevin,882,32,-10.7,-20.0,false,2026-11-09,https://alphacord.io/channels/meet-kevin/
-Chris Sain,chris-sain,76,22,-11.0,-9.5,false,2026-11-09,https://alphacord.io/channels/chris-sain/
-Ross Givens,ross-givens,429,29,-11.2,-10.7,false,2026-11-09,https://alphacord.io/channels/ross-givens/
-Ticker Symbol YOU,ticker-symbol-you,51,18,-12.4,-11.2,false,2026-11-09,https://alphacord.io/channels/ticker-symbol-you/
-The Swedish Investor,the-swedish-investor,5,0,-34.3,-28.5,true,2026-11-09,https://alphacord.io/channels/the-swedish-investor/
+Business With Brian,business-with-brian,167,50,21.4,0.1,false,2026-12-23,https://alphacord.io/channels/business-with-brian/
+Tom Nash,tom-nash,199,53,17.1,1.7,false,2026-12-23,https://alphacord.io/channels/tom-nash/
+Financial Education,financial-education,1664,49,15.0,-1.1,false,2026-12-23,https://alphacord.io/channels/financial-education/
+Felix & Friends,felix-friends-goat-academy,641,50,11.7,0.1,false,2026-12-23,https://alphacord.io/channels/felix-friends-goat-academy/
+Couch Investor,couch-investor,20,75,10.0,9.6,false,2026-12-23,https://alphacord.io/channels/couch-investor/
+Jeremy Lefebvre - 1000xstocks,jeremy-lefebvre-1000xstocks,26,50,8.4,0.8,false,2026-12-23,https://alphacord.io/channels/jeremy-lefebvre-1000xstocks/
+Micha.Stocks,micha-stocks,1099,42,7.5,-1.4,false,2026-12-23,https://alphacord.io/channels/micha-stocks/
+"Let's Talk Money! with Joseph Hogue, CFA",let-s-talk-money-with-joseph-hogue-cfa,64,56,7.3,4.2,false,2026-12-23,https://alphacord.io/channels/let-s-talk-money-with-joseph-hogue-cfa/
+Daniel Pronk,daniel-pronk,23,78,4.6,4.4,false,2026-12-23,https://alphacord.io/channels/daniel-pronk/
+Stealth Wealth Investing,stealth-wealth-investing,62,65,3.9,6.1,false,2026-12-23,https://alphacord.io/channels/stealth-wealth-investing/
+HKCM,hkcm,238,43,3.7,-4.5,false,2026-12-23,https://alphacord.io/channels/hkcm/
+Dividend Talks,dividend-talks,3205,44,3.4,-4.3,false,2026-12-23,https://alphacord.io/channels/dividend-talks/
+Christopher Uhl - OVTLYR,christopher-uhl-ovtlyr,406,38,3.1,-1.7,false,2026-12-23,https://alphacord.io/channels/christopher-uhl-ovtlyr/
+Aria Radnia,aria-radnia,77,51,2.9,0.8,false,2026-12-23,https://alphacord.io/channels/aria-radnia/
+valuetrendcanada,valuetrendcanada,33,45,1.9,-1.9,false,2026-12-23,https://alphacord.io/channels/valuetrendcanada/
+"Mark Roussin, CPA",mark-roussin-cpa,76,59,1.4,1.2,false,2026-12-23,https://alphacord.io/channels/mark-roussin-cpa/
+The Motley Fool,the-motley-fool,540,48,1.4,-0.6,false,2026-12-23,https://alphacord.io/channels/the-motley-fool/
+Jeremy Lefebvre Makes Money,jeremy-lefebvre-makes-money,113,48,1.1,-1.0,false,2026-12-23,https://alphacord.io/channels/jeremy-lefebvre-makes-money/
+Stock Moe,stock-moe,115,51,0.8,0.0,false,2026-12-23,https://alphacord.io/channels/stock-moe/
+Joseph Carlson After Hours,joseph-carlson-after-hours,136,60,0.7,3.5,false,2026-12-23,https://alphacord.io/channels/joseph-carlson-after-hours/
+Joseph Carlson,joseph-carlson-show,343,48,0.6,-0.7,false,2026-12-23,https://alphacord.io/channels/joseph-carlson-show/
+"Morningstar, Inc.",morningstar-inc,1330,43,0.5,-3.4,false,2026-12-23,https://alphacord.io/channels/morningstar-inc/
+André Stagge,andre-stagge,45,44,-0.0,-1.2,false,2026-12-23,https://alphacord.io/channels/andre-stagge/
+Sven Carlin PhD,sven-carlin-phd,33,45,-0.1,-2.7,false,2026-12-23,https://alphacord.io/channels/sven-carlin-phd/
+Brian Stoffel,brian-stoffel,23,43,-0.2,-13.3,false,2026-12-23,https://alphacord.io/channels/brian-stoffel/
+Invest with Henry,invest-with-henry,24,42,-0.3,-0.4,false,2026-12-23,https://alphacord.io/channels/invest-with-henry/
+MarketBeat,marketbeat,927,39,-0.4,-7.1,false,2026-12-23,https://alphacord.io/channels/marketbeat/
+Investing Simplified - Professor G,investing-simplified-professor-g,659,47,-0.8,0.0,false,2026-12-23,https://alphacord.io/channels/investing-simplified-professor-g/
+InvestAnswers,investanswers,47,45,-1.5,-0.4,false,2026-12-23,https://alphacord.io/channels/investanswers/
+Asymmetric Investing,asymmetric-investing,29,31,-2.7,-8.7,false,2026-12-23,https://alphacord.io/channels/asymmetric-investing/
+ZipTrader,ziptrader,442,32,-2.8,-24.6,false,2026-12-23,https://alphacord.io/channels/ziptrader/
+Investor's Business Daily,investor-s-business-daily,1188,41,-3.0,-6.3,false,2026-12-23,https://alphacord.io/channels/investor-s-business-daily/
+Jerry Romine Stocks,jerry-romine-stocks,35,37,-3.0,-0.4,false,2026-12-23,https://alphacord.io/channels/jerry-romine-stocks/
+Aktienfinder,aktienfinder,141,41,-5.0,-4.3,false,2026-12-23,https://alphacord.io/channels/aktienfinder/
+Balthasar Becker,balthasar-becker,31,42,-6.0,-11.3,false,2026-12-23,https://alphacord.io/channels/balthasar-becker/
+Everything Money,everything-money,890,38,-6.4,-3.9,false,2026-12-23,https://alphacord.io/channels/everything-money/
+Ticker Symbol YOU,ticker-symbol-you,60,25,-7.8,-9.4,false,2026-12-23,https://alphacord.io/channels/ticker-symbol-you/
+Chris Sain,chris-sain,103,35,-8.7,-2.5,false,2026-12-23,https://alphacord.io/channels/chris-sain/
+Meet Kevin,meet-kevin,874,35,-8.8,-16.8,false,2026-12-23,https://alphacord.io/channels/meet-kevin/
+Options With Ryan,options-with-ryan,534,35,-9.1,-10.8,false,2026-12-23,https://alphacord.io/channels/options-with-ryan/
+Ross Givens,ross-givens,429,26,-15.2,-14.8,false,2026-12-23,https://alphacord.io/channels/ross-givens/
+Andrei Jikh,andrei-jikh,1,,,,true,2026-12-23,https://alphacord.io/channels/andrei-jikh/
+Aswath Damodaran,aswath-damodaran,12,,,,true,2026-12-23,https://alphacord.io/channels/aswath-damodaran/
+Chip Stock Investor,chip-stock-investor,1,,,,true,2026-12-23,https://alphacord.io/channels/chip-stock-investor/
+Dividend Bull,dividend-bull,6,,,,true,2026-12-23,https://alphacord.io/channels/dividend-bull/
+Dividendology,dividendology,3,,,,true,2026-12-23,https://alphacord.io/channels/dividendology/
+Graham Stephan,graham-stephan,1,,,,true,2026-12-23,https://alphacord.io/channels/graham-stephan/
+Humphrey Yang,humphrey-yang,4,,,,true,2026-12-23,https://alphacord.io/channels/humphrey-yang/
+Learn to Invest - Investors Grow,learn-to-invest-investors-grow,2,,,,true,2026-12-23,https://alphacord.io/channels/learn-to-invest-investors-grow/
+New Money,new-money,3,,,,true,2026-12-23,https://alphacord.io/channels/new-money/
+RobynHD,robynhd,4,,,,true,2026-12-23,https://alphacord.io/channels/robynhd/
+The Swedish Investor,the-swedish-investor,5,,,,true,2026-12-23,https://alphacord.io/channels/the-swedish-investor/

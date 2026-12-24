@@ -1,51 +1,39 @@
 #!/usr/bin/env bash
-# Re-download the call-level CSV and rebuild the channel summary from the live site.
-# Needs curl and python3. Run from anywhere: scripts/refresh.sh
+# One command: download the live data, rebuild the derived files and README.md, check them.
+# Needs curl, python3 and a full git clone (the first version of calls.csv is read from history).
+# Run from anywhere: scripts/refresh.sh
 set -euo pipefail
 
-BASE="https://alphacord.io"
-DATA="$(cd "$(dirname "$0")/.." && pwd)/data"
+BASE="${BASE:-https://alphacord.io}"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-curl -fsS -o "$TMP/calls.csv" "$BASE/research/finfluencers-vs-sp500/calls.csv"
-curl -fsS -o "$TMP/channels.json" "$BASE/api/public/channels"
+# The site rebuilds several times an hour, so the two downloads can come from different builds.
+for try in 1 2 3; do
+  curl -fsS -o "$TMP/calls.csv" "$BASE/research/finfluencers-vs-sp500/calls.csv"
+  curl -fsS -o "$TMP/channels.json" "$BASE/api/public/channels"
+  if python3 -I "$ROOT/scripts/build.py" "$TMP" "$BASE"; then break; fi
+  [ "$try" = 3 ] && { echo "download failed the checks three times, nothing changed" >&2; exit 1; }
+  sleep 60
+done
 
-python3 -I - "$TMP/channels.json" "$TMP/channels.csv" "$BASE" <<'PY'
-import csv, json, sys
-from decimal import Decimal, ROUND_HALF_UP
+cp "$TMP/calls.csv" "$TMP/channels.csv" "$TMP/left-out.csv" "$ROOT/data/"
+date -u +%F > "$ROOT/data/downloaded.txt"
 
-src, dst, base = sys.argv[1:4]
+python3 -I "$ROOT/scripts/summary.py"
+python3 -I "$ROOT/scripts/summary.py" --check
 
-def pct(v, places):
-    if v is None:
-        return ""
-    q = Decimal(1).scaleb(-places)
-    return str((Decimal(repr(v)) * 100).quantize(q, rounding=ROUND_HALF_UP))
-
-rows = []
-for c in json.load(open(src))["channels"]:
-    t = c.get("track_record") or {}
-    if not t.get("n"):
-        continue  # no priced calls, not in the report
-    rows.append({
-        "name": c["name"],
-        "slug": c["slug"],
-        "priced_calls": t["n"],
-        "beat_spy_pct": pct(t.get("hit_rate"), 0),
-        "avg_vs_spy_pct": pct(t.get("alpha"), 1),
-        "median_vs_spy_pct": pct(t.get("median_excess"), 1),
-        "few_calls": "true" if t["n"] < 20 else "false",
-        "as_of": t.get("as_of") or "",
-        "page_url": base + c["page_url"],
-    })
-rows.sort(key=lambda r: -float(r["avg_vs_spy_pct"]))
-with open(dst, "w", newline="") as f:
-    w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
-    w.writeheader()
-    w.writerows(rows)
-PY
-
-mv "$TMP/calls.csv" "$DATA/calls.csv"
-mv "$TMP/channels.csv" "$DATA/channels.csv"
-echo "calls.csv: $(($(wc -l < "$DATA/calls.csv") - 1)) rows; channels.csv: $(($(wc -l < "$DATA/channels.csv") - 1)) channels"
+# The method text in README.md is written by hand. Say so when the live page changes.
+curl -fsS "$BASE/legal/methodology/" | python3 -I -c '
+import html, re, sys
+s = re.sub(r"(?s)<(script|style)\b.*?</\1>", "", sys.stdin.read())
+s = re.search(r"(?s)<main\b.*?</main>", s)
+s = html.unescape(re.sub(r"<[^>]+>", "\n", s.group(0)))
+print("\n".join(" ".join(l.split()) for l in s.splitlines() if l.strip()))' > "$TMP/method.txt"
+if ! cmp -s "$TMP/method.txt" "$ROOT/scripts/methodology-seen.txt"; then
+  echo "WARNING: $BASE/legal/methodology/ differs from scripts/methodology-seen.txt."
+  echo "         Read the difference, fix scripts/readme.tmpl, then store the new text there:"
+  diff "$ROOT/scripts/methodology-seen.txt" "$TMP/method.txt" || true
+  cp "$TMP/method.txt" "$ROOT/scripts/methodology-new.txt"
+fi
