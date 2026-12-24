@@ -38,7 +38,10 @@ that we have not checked yet. Real ones come back after the check.
 Every channel page says how many of its calls were left out and why. Leaving a call out can make a channel look better or worse. We added this rule on 24 December 2026, after we found
 wrong prices in the records
 .
-Prices come from public market data. Dividends, fees, taxes, slippage and spreads are not modelled.
+Prices come from public market data and are adjusted for splits and dividends. So the return of the stock and the return of SPY are both total returns: dividends are included as if they had bought more of the same share. Fees, taxes, slippage and spreads are not included.
+All prices of a share come from one download. After each dividend or split we download its whole history again, so that the first and the last price of a call fit together. A few companies were bought or went bankrupt and can no longer be downloaded; they keep the prices we stored while they traded. Until 24 December 2026 we added new prices to old ones, and
+parts of some dividends were missing
+.
 Measured signal quality
 We do not catch every call. On a frozen test set of 50 videos sampled at random from the last 30 days across the tracked channels (measured 10 November 2026):
 Recall 0.53.

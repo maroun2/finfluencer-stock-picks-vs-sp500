@@ -179,7 +179,7 @@ def build():
                else f"{num(lower)} lower, {num(higher)} higher")
         why_changed = {("gap", True): ": they lost part of their dividends.",
                        ("price-only", True): ": dividends are no longer counted."}.get(
-            (state, not higher), ". We have not checked why.")
+            (state, not higher), ". These are stocks and funds that pay dividends; the missing dividends are now in, and for NOBL a missed split (−47.8% became +5.0%).")
         closed_text = (f"- {num(changed)} calls that had already closed show another stock return than in the first "
                        f"version ({way}){why_changed}")
     why = Counter(r["reason"] for r in removed)

@@ -1,33 +1,33 @@
 name,slug,priced_calls,left_out,left_out_coin,left_out_name,left_out_symbol,left_out_stale,left_out_extreme,left_out_break,coverage
-RobynHD,robynhd,4,224,220,3,1,0,0,0,full
+RobynHD,robynhd,4,225,221,3,1,0,0,0,full
 HKCM,hkcm,238,80,42,33,1,4,0,0,partial
 Financial Education,financial-education,1664,70,0,66,4,0,0,0,full
 Micha.Stocks,micha-stocks,1099,62,23,33,4,1,0,1,full
-Dividend Talks,dividend-talks,3205,59,0,59,0,0,0,0,full
-"Morningstar, Inc.",morningstar-inc,1330,54,0,49,4,1,0,0,full
-Meet Kevin,meet-kevin,874,47,10,31,5,1,0,0,partial
-MarketBeat,marketbeat,927,42,4,31,1,6,0,0,partial
-Ross Givens,ross-givens,429,34,4,23,3,4,0,0,full
+Dividend Talks,dividend-talks,3209,59,0,59,0,0,0,0,full
+"Morningstar, Inc.",morningstar-inc,1331,53,0,49,4,0,0,0,full
+Meet Kevin,meet-kevin,875,46,10,31,5,0,0,0,partial
+MarketBeat,marketbeat,936,39,4,31,1,3,0,0,partial
+Ross Givens,ross-givens,431,32,4,23,3,2,0,0,full
 Investor's Business Daily,investor-s-business-daily,1188,28,4,19,1,4,0,0,partial
 Aktienfinder,aktienfinder,141,23,0,23,0,0,0,0,partial
-Felix & Friends,felix-friends-goat-academy,641,22,2,16,3,1,0,0,full
-The Motley Fool,the-motley-fool,540,21,0,15,5,1,0,0,full
+Felix & Friends,felix-friends-goat-academy,643,21,2,16,3,0,0,0,full
+The Motley Fool,the-motley-fool,548,21,0,15,5,1,0,0,full
 André Stagge,andre-stagge,45,17,1,14,1,1,0,0,full
 Christopher Uhl - OVTLYR,christopher-uhl-ovtlyr,406,17,0,17,0,0,0,0,partial
 Balthasar Becker,balthasar-becker,31,16,14,2,0,0,0,0,partial
 Investing Simplified - Professor G,investing-simplified-professor-g,659,16,12,4,0,0,0,0,full
-Everything Money,everything-money,890,13,0,13,0,0,0,0,full
+Everything Money,everything-money,891,13,0,13,0,0,0,0,full
 ZipTrader,ziptrader,442,12,1,7,1,1,1,1,full
 Joseph Carlson,joseph-carlson-show,343,11,0,10,1,0,0,0,full
 InvestAnswers,investanswers,47,9,5,4,0,0,0,0,partial
-Stock Moe,stock-moe,115,9,8,1,0,0,0,0,full
+Stock Moe,stock-moe,120,9,8,1,0,0,0,0,full
 valuetrendcanada,valuetrendcanada,33,9,1,8,0,0,0,0,full
 Chris Sain,chris-sain,103,6,3,3,0,0,0,0,partial
 Andrei Jikh,andrei-jikh,1,4,4,0,0,0,0,0,partial
 Business With Brian,business-with-brian,167,4,0,4,0,0,0,0,partial
 Ticker Symbol YOU,ticker-symbol-you,60,4,0,4,0,0,0,0,partial
-Aria Radnia,aria-radnia,77,3,0,2,0,1,0,0,partial
 Aswath Damodaran,aswath-damodaran,12,3,0,3,0,0,0,0,full
+Aria Radnia,aria-radnia,78,2,0,2,0,0,0,0,partial
 Jeremy Lefebvre Makes Money,jeremy-lefebvre-makes-money,113,2,0,2,0,0,0,0,partial
 "Let's Talk Money! with Joseph Hogue, CFA",let-s-talk-money-with-joseph-hogue-cfa,64,2,1,1,0,0,0,0,full
 Brian Stoffel,brian-stoffel,23,1,0,1,0,0,0,0,full
@@ -37,12 +37,12 @@ Graham Stephan,graham-stephan,1,1,1,0,0,0,0,0,partial
 Jerry Romine Stocks,jerry-romine-stocks,35,1,0,1,0,0,0,0,full
 Joseph Carlson After Hours,joseph-carlson-after-hours,136,1,0,1,0,0,0,0,partial
 Learn to Invest - Investors Grow,learn-to-invest-investors-grow,2,1,0,1,0,0,0,0,full
-Options With Ryan,options-with-ryan,534,1,0,1,0,0,0,0,partial
+Options With Ryan,options-with-ryan,535,1,0,1,0,0,0,0,partial
 Sven Carlin PhD,sven-carlin-phd,33,1,0,1,0,0,0,0,partial
 Tom Nash,tom-nash,199,1,1,0,0,0,0,0,partial
 Asymmetric Investing,asymmetric-investing,29,0,0,0,0,0,0,0,partial
 Chip Stock Investor,chip-stock-investor,1,0,0,0,0,0,0,0,full
-Couch Investor,couch-investor,20,0,0,0,0,0,0,0,full
+Couch Investor,couch-investor,21,0,0,0,0,0,0,0,full
 Dividendology,dividendology,3,0,0,0,0,0,0,0,full
 Hamish Hodder,hamish-hodder,0,0,0,0,0,0,0,0,full
 Humphrey Yang,humphrey-yang,4,0,0,0,0,0,0,0,full
@@ -50,8 +50,8 @@ Invest with Henry,invest-with-henry,24,0,0,0,0,0,0,0,full
 Investing with Tom,investing-with-tom,0,0,0,0,0,0,0,0,unknown
 Jeremy Lefebvre - 1000xstocks,jeremy-lefebvre-1000xstocks,26,0,0,0,0,0,0,0,partial
 Jeremy Lefebvre - Financial Education 4,jeremy-lefebvre-financial-education-4,0,0,0,0,0,0,0,0,unknown
-"Mark Roussin, CPA",mark-roussin-cpa,76,0,0,0,0,0,0,0,full
+"Mark Roussin, CPA",mark-roussin-cpa,82,0,0,0,0,0,0,0,full
 New Money,new-money,3,0,0,0,0,0,0,0,full
-Stealth Wealth Investing,stealth-wealth-investing,62,0,0,0,0,0,0,0,partial
+Stealth Wealth Investing,stealth-wealth-investing,65,0,0,0,0,0,0,0,partial
 The Swedish Investor,the-swedish-investor,5,0,0,0,0,0,0,0,unknown
 rareliquid,rareliquid,0,0,0,0,0,0,0,0,full
